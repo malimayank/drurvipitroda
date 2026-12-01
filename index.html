@@ -1,0 +1,4105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Urvi Pitroda | Expert Physiotherapist</title>
+  <meta name="description"
+    content="Dr. Urvi Pitroda – Certified Physiotherapist offering home visits, online consultations, pain management, post-surgery rehab, and sports injury treatment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===================== CSS VARIABLES ===================== */
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface2: #eef4fb;
+      --primary: #1a7f8e;
+      --primary-light: #2aa7bb;
+      --primary-dark: #135f6b;
+      --accent: #e8f5f7;
+      --teal-glow: rgba(26, 127, 142, 0.12);
+      --text: #1a2332;
+      --text-muted: #5a6a7e;
+      --text-light: #8a9ab0;
+      --border: rgba(26, 127, 142, 0.15);
+      --shadow: 0 8px 32px rgba(26, 127, 142, 0.10);
+      --shadow-lg: 0 20px 60px rgba(26, 127, 142, 0.15);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --nav-h: 72px;
+      --gold: #c9a84c;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1520;
+      --surface: #131e2d;
+      --surface2: #1a2a3d;
+      --primary: #2ec4d8;
+      --primary-light: #4dd8e8;
+      --primary-dark: #1a7f8e;
+      --accent: #1a2a3d;
+      --teal-glow: rgba(46, 196, 216, 0.12);
+      --text: #e8f0f8;
+      --text-muted: #8aa0bc;
+      --text-light: #5a7090;
+      --border: rgba(46, 196, 216, 0.18);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+      --glass: rgba(13, 21, 32, 0.72);
+      --glass-border: rgba(46, 196, 216, 0.2);
+    }
+
+    /* ===================== RESET & BASE ===================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-h);
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    /* ===================== LOADER ===================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-inner {
+      text-align: center;
+      color: white;
+    }
+
+    .loader-pulse {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .loader-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===================== SCROLL TO TOP ===================== */
+    #scrollTop {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+
+    #scrollTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #scrollTop:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ===================== WHATSAPP FLOATING ===================== */
+    #waFloat {
+      position: fixed;
+      bottom: 32px;
+      right: 24px;
+      z-index: 900;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    #waFloat:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes waPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 4px 40px rgba(37, 211, 102, 0.7);
+      }
+    }
+
+    /* ===================== NAVBAR ===================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+    }
+
+    #navbar.scrolled {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 2px 20px rgba(26, 127, 142, 0.08);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-theme {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface2);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-theme:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: box-shadow 0.3s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(26, 127, 142, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 127, 142, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: box-shadow 0.3s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 26px;
+      background: none;
+      padding: 2px;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu */
+    #mobileMenu {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 790;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 20px 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+    }
+
+    #mobileMenu.open {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #mobileMenu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ===================== SECTIONS ===================== */
+    section {
+      padding: 100px 5%;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 560px;
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-h) + 40px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, var(--bg) 55%, var(--accent) 100%);
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+    }
+
+    .hero-blob-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--primary-light), transparent);
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero-blob-2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #a8d8e8, transparent);
+      bottom: -50px;
+      left: -50px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #25D366;
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title strong {
+      font-weight: 600;
+    }
+
+    .hero-title .highlight {
+      color: var(--primary);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 20px 0 36px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 52px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero image side */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      animation: fadeLeft 1s 0.3s ease both;
+      perspective: 1000px;
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-glow-back {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, var(--teal-glow) 0%, rgba(26, 127, 142, 0) 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: 1;
+      animation: pulseGlow 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, var(--primary-light) 0%, rgba(26, 127, 142, 0) 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--teal-glow);
+    }
+
+    .p-1 {
+      top: 20%;
+      left: 10%;
+      animation: particleFloat1 8s ease-in-out infinite;
+    }
+
+    .p-2 {
+      top: 60%;
+      right: 10%;
+      animation: particleFloat2 10s ease-in-out infinite;
+    }
+
+    .p-3 {
+      bottom: 15%;
+      left: 30%;
+      animation: particleFloat3 9s ease-in-out infinite;
+    }
+
+    @keyframes particleFloat1 {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0.3;
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(15px) scale(1.3);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes particleFloat2 {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1.1);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: translateY(-30px) translateX(-20px) scale(0.8);
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes particleFloat3 {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(0.9);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(25px) translateX(25px) scale(1.4);
+        opacity: 0.9;
+      }
+    }
+
+    .hero-img-container {
+      width: 420px;
+      height: 520px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    .hero-morph-bg {
+      position: absolute;
+      width: 360px;
+      height: 440px;
+      bottom: 20px;
+      border-radius: 48% 52% 60% 40% / 44% 56% 44% 56%;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid var(--glass-border);
+      background: linear-gradient(135deg, rgba(232, 245, 247, 0.35), rgba(238, 244, 251, 0.45));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: morphBlob 10s ease-in-out infinite;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-visual:hover .hero-morph-bg {
+      transform: scale(1.03) translateZ(10px);
+    }
+
+    @keyframes morphBlob {
+
+      0%,
+      100% {
+        border-radius: 48% 52% 60% 40% / 44% 56% 44% 56%;
+      }
+
+      33% {
+        border-radius: 60% 40% 48% 52% / 56% 44% 56% 44%;
+      }
+
+      66% {
+        border-radius: 40% 60% 52% 48% / 48% 52% 48% 52%;
+      }
+    }
+
+    .hero-doctor-img {
+      position: relative;
+      height: 104%;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+      filter: drop-shadow(0 15px 35px rgba(26, 127, 142, 0.25)) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.08));
+      -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 99%);
+      mask-image: linear-gradient(to bottom, black 85%, transparent 99%);
+    }
+
+    .hero-visual:hover .hero-doctor-img {
+      transform: scale(1.04) translateY(-6px);
+      filter: drop-shadow(0 25px 45px rgba(26, 127, 142, 0.35)) drop-shadow(0 8px 25px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Floating cards */
+    .hero-float-card {
+      position: absolute;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 4;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-float-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-float-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .hero-float-card-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-float-card-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hfc-1 {
+      top: 40px;
+      left: -30px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hfc-2 {
+      bottom: 80px;
+      right: -30px;
+      animation: float 4s 1s ease-in-out infinite;
+    }
+
+    .hfc-3 {
+      bottom: -20px;
+      left: 10px;
+      animation: float 4s 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--primary), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        height: 40px;
+        opacity: 1
+      }
+
+      100% {
+        height: 10px;
+        opacity: 0
+      }
+    }
+
+    /* ===================== ABOUT ===================== */
+    #about {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-glow-back {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(circle, var(--teal-glow) 0%, rgba(26, 127, 142, 0) 70%);
+      border-radius: 50%;
+      filter: blur(35px);
+      z-index: 1;
+      top: 10%;
+      left: 10%;
+      pointer-events: none;
+    }
+
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--surface2) 100%);
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      z-index: 2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-img-wrap:hover .about-img-main {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(26, 127, 142, 0.2);
+    }
+
+    .about-doctor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 10px 20px rgba(26, 127, 142, 0.18));
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .about-img-wrap:hover .about-doctor-img {
+      transform: scale(1.03);
+    }
+
+    .about-badge-wrap {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      z-index: 3;
+      transition: transform 0.3s ease;
+    }
+
+    .about-img-wrap:hover .about-badge-wrap {
+      transform: scale(1.03) translateY(-2px);
+    }
+
+    .about-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+
+    .about-badge-text {
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    .about-content {}
+
+    .about-desc {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin: 16px 0 28px;
+      font-size: 0.96rem;
+    }
+
+    .about-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .cert-chip {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .trust-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .trust-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .trust-card-icon {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .trust-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .trust-card-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================== SERVICES ===================== */
+    #services {}
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .services-header .section-sub {
+      margin: 12px auto 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      height: 440px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+      z-index: 3;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.6s ease;
+      filter: brightness(0.7) contrast(1.05) saturate(0.95);
+      z-index: 0;
+    }
+
+    [data-theme="dark"] .service-card-bg {
+      filter: brightness(0.5) contrast(1.1) saturate(0.85);
+    }
+
+    .service-card:hover .service-card-bg {
+      transform: scale(1.08);
+      filter: brightness(0.75) contrast(1.05) saturate(1);
+    }
+
+    [data-theme="dark"] .service-card:hover .service-card-bg {
+      filter: brightness(0.55) contrast(1.15) saturate(0.9);
+    }
+
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 21, 32, 0.96) 0%, rgba(13, 21, 32, 0.55) 55%, rgba(13, 21, 32, 0.15) 100%);
+      z-index: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    [data-theme="light"] .service-card-overlay {
+      background: linear-gradient(to top, rgba(26, 35, 50, 0.96) 0%, rgba(26, 35, 50, 0.55) 55%, rgba(26, 35, 50, 0.15) 100%);
+    }
+
+    .service-card-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-card-content {
+      transform: translateY(-4px);
+    }
+
+    .service-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-wa-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: box-shadow 0.3s, transform 0.2s;
+      align-self: flex-start;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-wa-sm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+    }
+
+    /* ===================== PRICING ===================== */
+    #pricing {
+      background: var(--surface);
+    }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pricing-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+      border-color: transparent;
+      color: white;
+      transform: scale(1.04);
+    }
+
+    .pricing-card:not(.featured):hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .pricing-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .pricing-card:not(.featured) .pricing-icon {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .pricing-card.featured .pricing-icon {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .pricing-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card.featured .pricing-name {
+      color: white;
+    }
+
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--primary);
+      margin: 16px 0 4px;
+    }
+
+    .pricing-card.featured .pricing-price {
+      color: white;
+    }
+
+    .pricing-period {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pricing-card.featured .pricing-period {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .pricing-features {
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-card.featured .pricing-feature {
+      color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .pricing-feature:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-feature i {
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    .pricing-card.featured .pricing-feature i {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-pricing {
+      width: 100%;
+      padding: 12px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-pricing-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-pricing-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-pricing-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-pricing-white:hover {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===================== APPOINTMENT ===================== */
+    #appointment {}
+
+    .appt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .appt-info {}
+
+    .appt-reasons {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .appt-reason {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .appt-reason-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .appt-reason-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .appt-reason-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .appt-form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--teal-glow);
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(26, 127, 142, 0.3);
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(26, 127, 142, 0.4);
+    }
+
+    /* Success animation */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .form-success.show {
+      display: block;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .success-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      margin: 0 auto 16px;
+      animation: scaleIn 0.5s ease;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    /* ===================== TESTIMONIALS ===================== */
+    #testimonials {
+      background: var(--surface);
+    }
+
+    .testi-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .testi-slider {
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .testi-track {
+      display: flex;
+      gap: 24px;
+      will-change: transform;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .testi-card {
+      flex: 0 0 calc(33.33% - 16px);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .testi-stars {
+      color: #f5a623;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .testi-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .testi-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .testi-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .testi-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .testi-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+    }
+
+    .testi-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .testi-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .testi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all 0.3s;
+    }
+
+    .testi-dot.active {
+      background: var(--primary);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Write a Review box */
+    .write-review-box {
+      margin-top: 48px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .write-review-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .star-picker input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star-picker label {
+      font-size: 1.65rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: color 0.15s, transform 0.15s;
+      margin-bottom: 0;
+      line-height: 1;
+    }
+
+    .star-picker input:checked~label,
+    .star-picker label:hover,
+    .star-picker label:hover~label {
+      color: #f5a623;
+      transform: scale(1.08);
+    }
+
+    .review-feedback-msg {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .review-feedback-msg.show {
+      display: block;
+    }
+
+    .review-feedback-msg.error {
+      background: rgba(224, 82, 82, 0.12);
+      color: #c0392b;
+      border: 1px solid rgba(224, 82, 82, 0.25);
+    }
+
+    .review-feedback-msg.success {
+      background: rgba(26, 127, 142, 0.12);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .review-feedback-msg.error {
+      color: #ff8a80;
+    }
+
+    [data-theme="dark"] .review-feedback-msg.success {
+      color: var(--primary-light);
+    }
+
+    .review-hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .write-review-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .write-review-box {
+        padding: 24px 20px;
+      }
+    }
+
+    /* ===================== GALLERY ===================== */
+    #gallery {}
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 220px);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.3s ease;
+      height: 100%;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .gallery-item.span2 {
+      grid-column: span 2;
+    }
+
+    .gallery-item-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.6s ease;
+      filter: brightness(0.65) contrast(1.05);
+      z-index: 0;
+    }
+
+    [data-theme="dark"] .gallery-item-bg {
+      filter: brightness(0.5) contrast(1.1);
+    }
+
+    .gallery-item:hover .gallery-item-bg {
+      transform: scale(1.06);
+      filter: brightness(0.75) contrast(1.05);
+    }
+
+    [data-theme="dark"] .gallery-item:hover .gallery-item-bg {
+      filter: brightness(0.6) contrast(1.15);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 21, 32, 0.95) 0%, rgba(13, 21, 32, 0.45) 50%, rgba(13, 21, 32, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      z-index: 1;
+      transition: background 0.4s ease;
+    }
+
+    [data-theme="light"] .gallery-overlay {
+      background: linear-gradient(to top, rgba(26, 35, 50, 0.95) 0%, rgba(26, 35, 50, 0.45) 50%, rgba(26, 35, 50, 0.1) 100%);
+    }
+
+    .gallery-badge {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .gallery-title {
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .gallery-desc {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      margin-top: 4px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .gallery-item:hover .gallery-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-upload-note {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================== WHY CHOOSE ===================== */
+    #why {
+      background: var(--surface);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-points {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .why-point {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .why-point:hover {
+      background: var(--bg);
+      border-color: var(--border);
+      transform: translateX(6px);
+    }
+
+    .why-point-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .why-point-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .why-point-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-main-card {
+      background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+      border-radius: 28px;
+      padding: 40px;
+      color: white;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .why-main-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .why-main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .why-main-sub {
+      font-size: 0.88rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .why-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .why-stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .why-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .why-stat-label {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    /* ===================== CONTACT ===================== */
+    #contact {}
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info {}
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+
+    .contact-item:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .contact-item-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-item-val {
+      font-weight: 600;
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .contact-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      display: block;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 400px;
+      background: var(--surface2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .map-placeholder i {
+      font-size: 3rem;
+      color: var(--primary);
+      opacity: 0.3;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 5% 30px;
+    }
+
+    [data-theme="dark"] footer {
+      background: #070d16;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand {}
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+
+    .footer-social-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .footer-bottom a {
+      color: var(--primary-light);
+    }
+
+    /* ===================== REVEAL ANIMATION ===================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    /* Fluid typography and spacing */
+    section {
+      padding: clamp(60px, 8vw, 110px) 5%;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+    }
+
+    /* Laptops and smaller desktops navbar tuning */
+    @media (max-width: 1200px) {
+      .nav-links {
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      section {
+        padding: 50px 5%;
+      }
+
+      .scroll-hint {
+        display: none !important;
+      }
+
+      /* Hide desktop scroll indicator on smaller viewports */
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-visual {
+        display: flex;
+        margin: 20px auto 0;
+        max-width: 100%;
+        width: 360px;
+        height: 450px;
+        transform: scale(0.95);
+      }
+
+      .hero-img-container {
+        width: 300px;
+        height: 380px;
+      }
+
+      .hero-morph-bg {
+        width: 260px;
+        height: 320px;
+      }
+
+      .hfc-1 {
+        left: -10px;
+        top: 15px;
+      }
+
+      .hfc-2 {
+        right: -10px;
+        bottom: 50px;
+      }
+
+      .hfc-3 {
+        left: 10px;
+        bottom: -15px;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .about-img-wrap {
+        display: none !important;
+        /* Hide duplicate doctor portrait in About section on mobile/tablet */
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+
+      .pricing-card.featured:hover {
+        transform: translateY(-4px);
+      }
+
+      .appt-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .testi-card {
+        flex: 0 0 calc(50% - 12px);
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-visual {
+        width: 300px;
+        height: 380px;
+        margin: 10px auto 20px;
+      }
+
+      .hero-img-container {
+        width: 260px;
+        height: 320px;
+      }
+
+      .hero-morph-bg {
+        width: 220px;
+        height: 280px;
+      }
+
+      .hfc-1,
+      .hfc-2,
+      .hfc-3 {
+        transform: scale(0.8);
+      }
+
+      .hfc-1 {
+        left: -15px;
+        top: 10px;
+      }
+
+      .hfc-2 {
+        right: -15px;
+        bottom: 40px;
+      }
+
+      .hfc-3 {
+        left: 5px;
+        bottom: -15px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 14px;
+      }
+
+      .gallery-item.span2 {
+        grid-column: span 1;
+      }
+
+      .gallery-item {
+        height: 200px;
+      }
+
+      .trust-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .testi-card {
+        flex: 0 0 100%;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .modal {
+        padding: 32px 24px;
+        margin: 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-map iframe {
+        height: 280px;
+      }
+
+      .service-card {
+        height: 380px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      /* Ergonomic corner positioning for mobile floating buttons to prevent overlap */
+      #scrollTop {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+      }
+
+      #waFloat {
+        bottom: 20px;
+        left: 20px;
+        right: auto;
+        width: 46px;
+        height: 46px;
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 40px 5%;
+      }
+
+      .hero-visual {
+        width: 100%;
+        max-width: 270px;
+        height: 340px;
+        margin: 10px auto 15px;
+        transform: scale(1);
+      }
+
+      .hero-img-container {
+        width: 220px;
+        height: 280px;
+      }
+
+      .hero-morph-bg {
+        width: 180px;
+        height: 240px;
+      }
+
+      .hfc-1,
+      .hfc-2,
+      .hfc-3 {
+        display: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 240px;
+      }
+
+      .section-inner {
+        padding: 0 4px;
+      }
+
+      .appt-form-wrap {
+        padding: 28px 20px;
+      }
+    }
+
+    /* ===================== MISC ===================== */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      margin: 16px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ===================== DARK MODE PORTRAIT OPTIMIZATION ===================== */
+    [data-theme="dark"] .hero-glow-back {
+      background: radial-gradient(circle, rgba(46, 196, 216, 0.06) 0%, rgba(46, 196, 216, 0) 65%);
+      filter: blur(50px);
+    }
+
+    [data-theme="dark"] .hero-morph-bg {
+      background: linear-gradient(135deg, rgba(13, 21, 32, 0.65), rgba(19, 30, 45, 0.75));
+      border-color: rgba(46, 196, 216, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="dark"] .hero-doctor-img {
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.65)) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)) brightness(0.94) contrast(1.03);
+      -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 97%);
+      mask-image: linear-gradient(to bottom, black 80%, transparent 97%);
+    }
+
+    [data-theme="dark"] .hero-visual:hover .hero-doctor-img {
+      filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.75)) drop-shadow(0 8px 25px rgba(0, 0, 0, 0.5)) brightness(0.96) contrast(1.04);
+    }
+
+    [data-theme="dark"] .about-glow-back {
+      background: radial-gradient(circle, rgba(46, 196, 216, 0.05) 0%, rgba(46, 196, 216, 0) 70%);
+      filter: blur(40px);
+    }
+
+    [data-theme="dark"] .about-img-main {
+      background: linear-gradient(135deg, rgba(19, 30, 45, 0.6) 0%, rgba(13, 21, 32, 0.85) 100%);
+      border-color: rgba(46, 196, 216, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] .about-doctor-img {
+      filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.55)) brightness(0.94) contrast(1.03);
+    }
+
+    [data-theme="dark"] .about-img-wrap:hover .about-img-main {
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== LOADER ==================== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-pulse"></div>
+      <div class="loader-text">Dr. Urvi Pitroda</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCROLL TO TOP ==================== -->
+  <button id="scrollTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ==================== WHATSAPP FLOAT ==================== -->
+  <a id="waFloat" href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+    target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <div class="nav-logo-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div>
+          <div class="nav-logo-text">Dr. Urvi Pitroda</div>
+          <div class="nav-logo-sub">Physiotherapist</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-theme" id="themeBtn" aria-label="Toggle dark mode"><i class="fas fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" role="menu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#appointment" onclick="closeMobile()">Appointment</a>
+    <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" role="banner">
+    <div class="hero-bg">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Available for Home Visits &amp; Online Sessions
+        </div>
+        <h1 class="hero-title">
+          Healing You,<br>
+          <strong>One Step</strong> at a<br>
+          <span class="highlight">Time.</span>
+        </h1>
+        <p class="hero-tagline">
+          Expert physiotherapy care by Dr. Urvi Pitroda — bringing certified, compassionate treatment right to your
+          doorstep or screen.
+        </p>
+        <div class="hero-ctas">
+          <a href="#appointment" class="btn-primary">Book Appointment</a>
+          <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+            target="_blank" rel="noopener" class="btn-wa">
+            <i class="fab fa-whatsapp"></i> WhatsApp Now
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" data-count="8">0</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="1200">0</div>
+            <div class="hero-stat-label">Patients Treated</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="98">0</div>
+            <div class="hero-stat-label">% Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Luxury back-lighting -->
+        <div class="hero-glow-back"></div>
+
+        <!-- Subtle floating light particles -->
+        <div class="hero-particles">
+          <span class="particle p-1"></span>
+          <span class="particle p-2"></span>
+          <span class="particle p-3"></span>
+        </div>
+
+        <!-- Layered image container -->
+        <div class="hero-img-container">
+          <!-- Morphing glass plate behind -->
+          <div class="hero-morph-bg"></div>
+
+          <!-- Transparent Doctor Image -->
+          <img src="img1.png" alt="Dr. Urvi Pitroda - Expert Physiotherapist" class="hero-doctor-img" decoding="async" />
+        </div>
+
+        <!-- Floating cards in 3D parallax space -->
+        <div class="hero-float-card hfc-1">
+          <div class="hero-float-card-icon"><i class="fas fa-house-medical"></i></div>
+          <div>
+            <div class="hero-float-card-label">Service</div>
+            <div class="hero-float-card-val">Home Visits</div>
+          </div>
+        </div>
+        <div class="hero-float-card hfc-2">
+          <div class="hero-float-card-icon"><i class="fas fa-video"></i></div>
+          <div>
+            <div class="hero-float-card-label">Mode</div>
+            <div class="hero-float-card-val">Video Sessions</div>
+          </div>
+        </div>
+        <div class="hero-float-card hfc-3">
+          <div class="hero-float-card-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <div class="hero-float-card-label">Rating</div>
+            <div class="hero-float-card-val">4.9 / 5.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <!-- Glowing backdrop -->
+          <div class="about-glow-back"></div>
+          <div class="about-img-main">
+            <!-- Transparent Doctor Image with bottom alignment -->
+            <img src="img1.png" alt="Dr. Urvi Pitroda - Expert Physiotherapist" class="about-doctor-img" loading="lazy" decoding="async" />
+          </div>
+          <div class="about-badge-wrap">
+            <div class="about-badge-num">8+</div>
+            <div class="about-badge-text">Years of<br>Excellence</div>
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal-delay-2">
+          <div class="section-label"><i class="fas fa-circle-info"></i> About the Doctor</div>
+          <h2 class="section-title">Meet <em>Dr. Urvi Pitroda</em></h2>
+          <div class="divider"></div>
+          <p class="about-desc">
+            Dr. Urvi Pitroda is a certified and highly experienced physiotherapist dedicated to restoring movement,
+            relieving pain, and improving quality of life for her patients. With over 8 years of clinical practice, she
+            specializes in providing personalized, evidence-based treatment for a wide range of musculoskeletal and
+            neurological conditions.
+          </p>
+          <p class="about-desc">
+            Dr. Urvi believes that true healing happens when expert knowledge meets genuine compassion. Whether at your
+            home or through a virtual session, she brings the same meticulous attention, advanced techniques, and warm
+            care to every patient interaction.
+          </p>
+          <div class="about-certs">
+            <span class="cert-chip">BPT Graduate</span>
+            <span class="cert-chip">MPT Orthopedics</span>
+            <span class="cert-chip">Sports Rehab Certified</span>
+            <span class="cert-chip">Manual Therapy</span>
+            <span class="cert-chip">Kinesio Taping</span>
+            <span class="cert-chip">Dry Needling</span>
+          </div>
+          <div class="trust-row">
+            <div class="trust-card">
+              <div class="trust-card-icon"><i class="fas fa-calendar-check"></i></div>
+              <div class="trust-card-num">8+</div>
+              <div class="trust-card-label">Years Experience</div>
+            </div>
+            <div class="trust-card">
+              <div class="trust-card-icon"><i class="fas fa-users"></i></div>
+              <div class="trust-card-num">1200+</div>
+              <div class="trust-card-label">Patients Treated</div>
+            </div>
+            <div class="trust-card">
+              <div class="trust-card-icon"><i class="fas fa-star"></i></div>
+              <div class="trust-card-num">4.9★</div>
+              <div class="trust-card-label">Average Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" style="background:var(--bg)">
+    <div class="section-inner">
+      <div class="services-header reveal">
+        <div class="section-label"><i class="fas fa-stethoscope"></i> What We Offer</div>
+        <h2 class="section-title">Our <em>Specialized</em> Services</h2>
+        <p class="section-sub">Comprehensive physiotherapy solutions tailored to your unique recovery journey.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1: Sports Injury Treatment -->
+        <div class="service-card reveal reveal-delay-1">
+          <img src="service_sports.png" alt="Sports Injury Treatment" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Athletic rehab</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Sports Injury Treatment</h3>
+            <p class="service-desc">Specialized recovery for athletes. Joint stabilization, ligament rehab, muscle
+              tears, and performance-focused programs.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20consultation%20for%20a%20Sports%20Injury."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Pain Management -->
+        <div class="service-card reveal reveal-delay-2">
+          <img src="service_pain.png" alt="Pain Management" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Relief therapy</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Pain Management</h3>
+            <p class="service-desc">Advanced pain relief techniques including dry needling, manual therapy, TENS, and
+              custom posture corrective exercise plans.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20help%20with%20Pain%20Management%20treatment."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Strength & Rehab -->
+        <div class="service-card reveal reveal-delay-3">
+          <img src="service_rehab.png" alt="Strength & Rehab" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Physical recovery</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Strength / Rehab</h3>
+            <p class="service-desc">Structured orthopedic and post-surgical rehabilitation programs designed to restore
+              full mobility, power, and range of motion.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Post-Surgery%20Rehabilitation%20session."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4: Senior Care -->
+        <div class="service-card reveal reveal-delay-1">
+          <img src="service_senior.png" alt="Senior Care Support" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Elderly Support</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Senior Care</h3>
+            <p class="service-desc">Compassionate geriatric physical therapy to build balance, joint stability, fall
+              prevention, and independent daily activity support.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Senior%20Care%20physiotherapy%20consultation."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 5: Video Consultation -->
+        <div class="service-card reveal reveal-delay-2">
+          <img src="service_video.png" alt="Video Consultation" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Telehealth mode</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Video Consultation</h3>
+            <p class="service-desc">High-quality, secure online clinical consultations. Complete digital assessment,
+              custom plan creation, and guided online sessions.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Video%20Consultation%20session."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 6: Home Visits -->
+        <div class="service-card reveal reveal-delay-3">
+          <img src="service_home.png" alt="Home Visits physiotherapy" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Doorstep care</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Home Visits</h3>
+            <p class="service-desc">Professional in-person clinical sessions in the comfort of your own home. We bring
+              clinical treatment tools directly to your doorstep.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Home%20Physiotherapy%20consultation."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 7: Cardiac & Wellness -->
+        <div class="service-card reveal reveal-delay-1">
+          <img src="service_wellness.png" alt="Cardiac and Wellness" class="service-card-bg" loading="lazy" decoding="async" />
+          <div class="service-card-overlay"></div>
+          <span class="service-card-badge">Holistic wellness</span>
+          <div class="service-card-content">
+            <h3 class="service-name">Cardiac / Wellness</h3>
+            <p class="service-desc">Luxury preventive cardiac rehab, cardiovascular fitness, stamina building, and
+              healthy lifestyle monitoring services.</p>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20inquire%20about%20Cardiac%20and%20Wellness%20sessions."
+              target="_blank" class="btn-wa-sm">
+              <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING ==================== -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="pricing-header reveal">
+        <div class="section-label"><i class="fas fa-tag"></i> Transparent Pricing</div>
+        <h2 class="section-title">Simple, <em>Affordable</em> Plans</h2>
+        <p class="section-sub">No hidden charges. Clear, upfront pricing for all our physiotherapy services.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal reveal-delay-1">
+          <div class="pricing-icon"><i class="fas fa-video"></i></div>
+          <div class="pricing-name">Online Session</div>
+          <div class="pricing-price">₹499</div>
+          <div class="pricing-period">per session · 45 minutes</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> Video consultation</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Exercise prescription</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Posture assessment</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Follow-up chat support</div>
+          </div>
+          <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20an%20Online%20Consultation%20Session%20%28%E2%82%B9499%29."
+            target="_blank" class="btn-pricing btn-pricing-outline">Book Now</a>
+        </div>
+
+        <div class="pricing-card featured reveal reveal-delay-2">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-icon"><i class="fas fa-house-medical"></i></div>
+          <div class="pricing-name">Home Visit</div>
+          <div class="pricing-price">₹799</div>
+          <div class="pricing-period">per visit · 60 minutes</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> In-person assessment</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Hands-on treatment</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Manual therapy</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Equipment at home</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Written exercise plan</div>
+          </div>
+          <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Home%20Visit%20physiotherapy%20session%20%28%E2%82%B9799%29."
+            target="_blank" class="btn-pricing btn-pricing-white">Book Now</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-3">
+          <div class="pricing-icon"><i class="fas fa-box-open"></i></div>
+          <div class="pricing-name">Monthly Package</div>
+          <div class="pricing-price">₹3999</div>
+          <div class="pricing-period">8 sessions · best value</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> 6 home visits</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> 2 video check-ins</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Progress tracking</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Priority scheduling</div>
+          </div>
+          <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20inquire%20about%20the%20Monthly%20Physiotherapy%20Package%20%28%E2%82%B93999%29."
+            target="_blank" class="btn-pricing btn-pricing-outline">Get Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPOINTMENT ==================== -->
+  <section id="appointment" style="background:var(--surface)">
+    <div class="section-inner">
+      <div class="appt-grid">
+        <div class="appt-info reveal">
+          <div class="section-label"><i class="fas fa-calendar-plus"></i> Book a Session</div>
+          <h2 class="section-title">Start Your <em>Recovery</em> Today</h2>
+          <div class="divider"></div>
+          <p class="section-sub">Fill out the form and Dr. Urvi will get back to you within 2 hours to confirm your
+            appointment.</p>
+          <div class="appt-reasons">
+            <div class="appt-reason">
+              <div class="appt-reason-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="appt-reason-title">Quick Response</div>
+                <div class="appt-reason-desc">Confirmation within 2 hours on working days.</div>
+              </div>
+            </div>
+            <div class="appt-reason">
+              <div class="appt-reason-icon"><i class="fas fa-shield-halved"></i></div>
+              <div>
+                <div class="appt-reason-title">No Commitment Required</div>
+                <div class="appt-reason-desc">First consultation is always pressure-free.</div>
+              </div>
+            </div>
+            <div class="appt-reason">
+              <div class="appt-reason-icon"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <div class="appt-reason-title">We Come to You</div>
+                <div class="appt-reason-desc">Home visits available across the city.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="appt-form-wrap reveal reveal-delay-2">
+          <div id="formContent">
+            <div class="form-title">Request Appointment</div>
+            <p class="form-sub">Fill in your details and we'll be in touch shortly.</p>
+            <div id="apptErrorMsg" class="review-feedback-msg" role="alert"></div>
+            <form id="apptForm" onsubmit="handleSubmit(event)">
+              <div class="review-hp-field" aria-hidden="true">
+                <label for="fwebsite">Website</label>
+                <input type="text" id="fwebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fname">Full Name *</label>
+                  <input type="text" id="fname" name="name" required minlength="2" maxlength="80" placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="fphone">Phone Number *</label>
+                  <input type="tel" id="fphone" name="phone" required maxlength="25" placeholder="+91 98765 43210" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fproblem">Describe Your Problem *</label>
+                <textarea id="fproblem" name="problem" required minlength="5" maxlength="1000"
+                  placeholder="Brief description of your condition or pain area..."></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ftime">Preferred Time</label>
+                  <select id="ftime" name="time">
+                    <option value="">Select time slot</option>
+                    <option>Morning (9–12 AM)</option>
+                    <option>Afternoon (12–4 PM)</option>
+                    <option>Evening (4–7 PM)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ftype">Session Type</label>
+                  <select id="ftype" name="type">
+                    <option value="">Select type</option>
+                    <option>Home Visit</option>
+                    <option>Online Session</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit" id="apptSubmitBtn">Send Appointment Request</button>
+            </form>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="success-circle"><i class="fas fa-check"></i></div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:8px;">Request Sent!
+            </h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">Your appointment request has been sent to Dr. Urvi. She will get back to you shortly. You can also send a quick message on WhatsApp below.</p>
+            <a href="https://wa.me/918487932220" target="_blank" class="btn-wa" id="successWaLink"
+              style="margin-top:12px;display:inline-flex;">
+              <i class="fab fa-whatsapp"></i> Send via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="testi-header reveal">
+        <div class="section-label"><i class="fas fa-quote-left"></i> Patient Reviews</div>
+        <h2 class="section-title">What Our <em>Patients</em> Say</h2>
+        <p class="section-sub">Real stories from real people whose lives changed after treatment.</p>
+      </div>
+
+      <div class="testi-slider reveal">
+        <div class="testi-track" id="testiTrack">
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Dr. Urvi's home visit service is a blessing. After my knee replacement, I couldn't
+              travel. She came regularly and within 6 weeks I was walking independently. Her patience and expertise are
+              unmatched."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#1a7f8e,#2aa7bb)">R</div>
+              <div>
+                <div class="testi-name">Rajesh Mehta</div>
+                <div class="testi-role">Post Knee Replacement · Ahmedabad</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"I had a frozen shoulder for over a year. Three other doctors couldn't help. Dr.
+              Urvi's manual therapy approach made a visible difference in just 4 sessions. Absolutely recommend her!"
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#c9a84c,#e0b85a)">P</div>
+              <div>
+                <div class="testi-name">Priya Nair</div>
+                <div class="testi-role">Frozen Shoulder · Surat</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"As a cricketer, I feared my career was over after a ligament injury. Dr. Urvi's
+              sports rehab program was tailored specifically for my sport. I'm back on the field, better than before!"
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#2d5fa6,#4a85d4)">A</div>
+              <div>
+                <div class="testi-name">Arjun Shah</div>
+                <div class="testi-role">Sports Injury · Vadodara</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★☆</div>
+            <p class="testi-text">"The online consultation was surprisingly effective. She assessed my posture via video
+              and gave me a complete home exercise plan. The pain in my lower back reduced significantly within 2
+              weeks."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#7b4fc9,#a06ee0)">S</div>
+              <div>
+                <div class="testi-name">Sunita Patel</div>
+                <div class="testi-role">Lower Back Pain · Online</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"My father had a stroke and we were worried about his mobility. Dr. Urvi's neuro
+              physiotherapy sessions at home gave him back his confidence. She's not just a doctor — she genuinely
+              cares."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#e05252,#f07070)">K</div>
+              <div>
+                <div class="testi-name">Kavita Joshi</div>
+                <div class="testi-role">Stroke Rehab · Rajkot</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"I tried many pain clinics for my cervical spondylosis. Dr. Urvi's combination of dry
+              needling and therapeutic exercises gave me lasting relief. Worth every rupee. Highly professional."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#2e8b57,#45c876)">M</div>
+              <div>
+                <div class="testi-name">Mihir Trivedi</div>
+                <div class="testi-role">Cervical Spondylosis · Anand</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="testi-controls">
+        <button class="testi-btn" id="testiPrev" aria-label="Previous review"><i
+            class="fas fa-chevron-left"></i></button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-btn" id="testiNext" aria-label="Next review"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <!-- Write a Review Form -->
+      <div class="write-review-box reveal" id="writeReview">
+        <div class="write-review-grid">
+          <div>
+            <div class="section-label"><i class="fas fa-star"></i> Share Feedback</div>
+            <h3 class="form-title" style="font-size:1.75rem;">Write a <em>Review</em></h3>
+            <div class="divider"></div>
+            <p class="section-sub" style="margin-top:10px;">
+              Had a session with Dr. Urvi Pitroda? Share your experience with future patients.
+            </p>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:12px;line-height:1.6;">
+              <i class="fas fa-shield-check" style="color:var(--primary);margin-right:6px;"></i>
+              Submitted reviews are checked before appearing publicly.
+            </p>
+          </div>
+          <div>
+            <div id="reviewMsg" class="review-feedback-msg" role="alert"></div>
+            <form id="writeReviewForm" novalidate>
+              <div class="review-hp-field" aria-hidden="true">
+                <label for="revHpWebsite">Website</label>
+                <input type="text" id="revHpWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="revAuthorName">Your Name *</label>
+                  <input type="text" id="revAuthorName" required minlength="2" maxlength="80"
+                    placeholder="e.g. Rajesh Mehta" />
+                </div>
+                <div class="form-group">
+                  <label for="revAuthorRole">Treatment / City (Optional)</label>
+                  <input type="text" id="revAuthorRole" maxlength="80" placeholder="e.g. Home Visit · Ahmedabad" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Your Rating *</label>
+                <div class="star-picker" role="radiogroup" aria-label="Star rating">
+                  <input type="radio" id="rate5" name="revRating" value="5" checked />
+                  <label for="rate5" title="5 stars">★</label>
+                  <input type="radio" id="rate4" name="revRating" value="4" />
+                  <label for="rate4" title="4 stars">★</label>
+                  <input type="radio" id="rate3" name="revRating" value="3" />
+                  <label for="rate3" title="3 stars">★</label>
+                  <input type="radio" id="rate2" name="revRating" value="2" />
+                  <label for="rate2" title="2 stars">★</label>
+                  <input type="radio" id="rate1" name="revRating" value="1" />
+                  <label for="rate1" title="1 star">★</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="revBody">Your Review *</label>
+                <textarea id="revBody" required minlength="10" maxlength="800"
+                  placeholder="Share how your recovery or physiotherapy session went..."></textarea>
+              </div>
+              <button type="submit" class="btn-submit" id="revSubmitBtn">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section id="gallery" style="background:var(--surface)">
+    <div class="section-inner">
+      <div class="gallery-header reveal">
+        <div class="section-label"><i class="fas fa-images"></i> Recovery Gallery</div>
+        <h2 class="section-title">Patient <em>Progress</em> &amp; Highlights</h2>
+        <p class="section-sub">Witness real transformations — from pain to full recovery.</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <!-- Item 1: Sports Rehabilitation -->
+        <div class="gallery-item span2">
+          <img src="gallery_sports.png" alt="Sports Rehabilitation" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Sports injury</span>
+            <h3 class="gallery-title">Athletic Movement Recovery</h3>
+            <p class="gallery-desc">Targeted range of motion and ligament strengthening for competitive athletes.</p>
+          </div>
+        </div>
+
+        <!-- Item 2: Manual Therapy -->
+        <div class="gallery-item">
+          <img src="gallery_manual.png" alt="Manual Therapy" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Manual cure</span>
+            <h3 class="gallery-title">Hands-on Joint Mobilization</h3>
+            <p class="gallery-desc">Precise muscle release and chiropractic joint adjustments.</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Strength Recovery -->
+        <div class="gallery-item">
+          <img src="gallery_strength.png" alt="Strength Recovery" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Strength</span>
+            <h3 class="gallery-title">Resistance &amp; Balance</h3>
+            <p class="gallery-desc">Custom load-bearing exercises to rebuild skeletal support.</p>
+          </div>
+        </div>
+
+        <!-- Item 4: Home Visit Care -->
+        <div class="gallery-item">
+          <img src="gallery_home.png" alt="Home Visit Care" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Home Visit</span>
+            <h3 class="gallery-title">At-Home Clinical Rehab</h3>
+            <p class="gallery-desc">Professional physical therapy delivered directly in cozy home environments.</p>
+          </div>
+        </div>
+
+        <!-- Item 5: Senior Care Support -->
+        <div class="gallery-item">
+          <img src="gallery_senior.png" alt="Senior Care Support" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Geriatric</span>
+            <h3 class="gallery-title">Active Elder Mobility</h3>
+            <p class="gallery-desc">Compassionate balance and strength development for fall prevention.</p>
+          </div>
+        </div>
+
+        <!-- Item 6: Stretching & Exercise -->
+        <div class="gallery-item span2">
+          <img src="gallery_exercise.png" alt="Stretching &amp; Exercise" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Therapeutic</span>
+            <h3 class="gallery-title">Yoga &amp; Posture Correction</h3>
+            <p class="gallery-desc">Core alignment, yoga stretching, and clinical posture decompression techniques.</p>
+          </div>
+        </div>
+
+        <!-- Item 7: Video Consultation -->
+        <div class="gallery-item span2">
+          <img src="gallery_video.png" alt="Video Consultation" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Telehealth</span>
+            <h3 class="gallery-title">Interactive Virtual Guidance</h3>
+            <p class="gallery-desc">Remote digital motion assessment and step-by-step clinical exercise supervision.</p>
+          </div>
+        </div>
+
+        <!-- Item 8: Mobility Success -->
+        <div class="gallery-item span2">
+          <img src="gallery_wellness.png" alt="Mobility Success" class="gallery-item-bg" loading="lazy" decoding="async" />
+          <div class="gallery-overlay">
+            <span class="gallery-badge">Transformation</span>
+            <h3 class="gallery-title">Holistic Wellness &amp; Autonomy</h3>
+            <p class="gallery-desc">Witnessing patients return to full independent daily living, pain-free.</p>
+          </div>
+        </div>
+      </div>
+      <p class="gallery-upload-note reveal"><i class="fas fa-info-circle"></i> Replace placeholder blocks with actual
+        patient progress photos or videos.</p>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE US ==================== -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div>
+          <div class="reveal">
+            <div class="section-label"><i class="fas fa-award"></i> Why Choose Us</div>
+            <h2 class="section-title">Care That <em>Goes Beyond</em> Treatment</h2>
+            <div class="divider"></div>
+          </div>
+          <div class="why-points">
+            <div class="why-point reveal reveal-delay-1">
+              <div class="why-point-icon"><i class="fas fa-user-nurse"></i></div>
+              <div>
+                <div class="why-point-title">Personalized Care Plans</div>
+                <div class="why-point-desc">Every patient receives a custom treatment plan tailored to their specific
+                  condition, lifestyle, and goals.</div>
+              </div>
+            </div>
+            <div class="why-point reveal reveal-delay-2">
+              <div class="why-point-icon"><i class="fas fa-house-medical"></i></div>
+              <div>
+                <div class="why-point-title">At-Home Convenience</div>
+                <div class="why-point-desc">We bring professional physiotherapy equipment and expertise directly to your
+                  doorstep.</div>
+              </div>
+            </div>
+            <div class="why-point reveal reveal-delay-3">
+              <div class="why-point-icon"><i class="fas fa-certificate"></i></div>
+              <div>
+                <div class="why-point-title">Certified Expertise</div>
+                <div class="why-point-desc">BPT &amp; MPT qualified with advanced certifications in manual therapy,
+                  sports rehab, and neuro physiotherapy.</div>
+              </div>
+            </div>
+            <div class="why-point reveal reveal-delay-4">
+              <div class="why-point-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+              <div>
+                <div class="why-point-title">Affordable Pricing</div>
+                <div class="why-point-desc">Transparent, competitive pricing with no hidden fees. Quality healthcare
+                  shouldn't break your budget.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-visual reveal reveal-delay-2">
+          <div class="why-main-card">
+            <div class="why-main-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div class="why-main-title">Trusted by 1200+ Patients</div>
+            <div class="why-main-sub">Dr. Urvi Pitroda's approach combines clinical excellence with heartfelt care —
+              restoring not just movement, but confidence and quality of life.</div>
+            <div class="why-stats-row">
+              <div class="why-stat-box">
+                <div class="why-stat-num">96%</div>
+                <div class="why-stat-label">Recovery Rate</div>
+              </div>
+              <div class="why-stat-box">
+                <div class="why-stat-num">4.9★</div>
+                <div class="why-stat-label">Patient Rating</div>
+              </div>
+              <div class="why-stat-box">
+                <div class="why-stat-num">&lt;2hr</div>
+                <div class="why-stat-label">Response Time</div>
+              </div>
+              <div class="why-stat-box">
+                <div class="why-stat-num">8+</div>
+                <div class="why-stat-label">Years Active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" style="background:var(--surface)">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="section-label"><i class="fas fa-location-dot"></i> Get in Touch</div>
+          <h2 class="section-title">Let's <em>Connect</em></h2>
+          <div class="divider"></div>
+          <p class="section-sub">Have questions? We're just a call or message away.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <div class="contact-item-label">Phone / WhatsApp</div>
+                <div class="contact-item-val"><a
+                    href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%27d%20like%20to%20get%20in%20touch." target="_blank"
+                    style="transition:color 0.2s;">+91 84879 32220</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-item-label">Email Address</div>
+                <div class="contact-item-val"><a href="mailto:drurvipitroda@gmail.com">drurvipitroda@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <div class="contact-item-label">Clinic Location</div>
+                <div class="contact-item-val">Gandhinagar Orthopaedic and Plastic Surgery Hospital<br><span style="font-weight:400;font-size:0.86rem;color:var(--text-muted);">Radhe Infinity E-1, 302 &amp; 303, near Raksha Shakti Circle, Randesan, Gandhinagar, Gujarat 382426</span></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contact-item-label">Working Hours</div>
+                <div class="contact-item-val">Mon – Sat: 9 AM – 7 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="social-row">
+            <a href="https://www.instagram.com/dr_urvi_pitroda?evlk=MTRhenl6Z3p6YTV2bg==" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://share.google/zQav15QpRotmfL7fN" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Google Profile" title="Google Business Profile"><i class="fab fa-google"></i></a>
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+              target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-map reveal reveal-delay-2">
+          <iframe
+            title="Clinic Location Map - Gandhinagar Orthopaedic and Plastic Surgery Hospital"
+            src="https://www.google.com/maps?q=Gandhinagar+Orthopaedic+and+Plastic+Surgery+Hospital,+Radhe+Infinity+E-1,+302+%26+303,+near+Raksha+Shakti+Circle,+Randesan,+Gandhinagar,+Gujarat+382426&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">Dr. Urvi Pitroda</div>
+          <p class="footer-brand-desc">Certified physiotherapist dedicated to restoring movement, relieving pain, and
+            improving quality of life through expert, personalized care.</p>
+          <div class="footer-social" style="margin-top:20px;">
+            <a href="https://www.instagram.com/dr_urvi_pitroda?evlk=MTRhenl6Z3p6YTV2bg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://share.google/zQav15QpRotmfL7fN" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Google Profile" title="Google Business Profile"><i class="fab fa-google"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Doctor</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a
+                href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Home%20Physiotherapy%20consultation."
+                target="_blank">Home Physiotherapy</a></li>
+            <li><a
+                href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Video%20Consultation%20session."
+                target="_blank">Video Consultation</a></li>
+            <li><a
+                href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20help%20with%20Pain%20Management%20treatment."
+                target="_blank">Pain Management</a></li>
+            <li><a
+                href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Post-Surgery%20Rehabilitation%20session."
+                target="_blank">Post-Surgery Rehab</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20consultation%20for%20a%20Sports%20Injury."
+                target="_blank">Sports Injury</a></li>
+            <li><a
+                href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Neuro%20Physiotherapy%20consultation."
+                target="_blank">Neuro Rehab</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%27d%20like%20to%20get%20in%20touch."
+                target="_blank">+91 84879 32220</a></li>
+            <li><a href="mailto:drurvipitroda@gmail.com">drurvipitroda@gmail.com</a></li>
+            <li><span>Gandhinagar Orthopaedic and Plastic Surgery Hospital, Radhe Infinity E-1, 302 &amp; 303, near Raksha Shakti Circle, Randesan, Gandhinagar, Gujarat 382426</span></li>
+            <li><span>Mon – Sat: 9 AM – 7 PM</span></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+              target="_blank" rel="noopener" class="btn-wa" style="font-size:0.8rem;padding:8px 16px;">
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Dr. Urvi Pitroda. All rights reserved.</span>
+        <span>Designed with <i class="fas fa-heart" style="color:#e05252"></i> for better health.</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ---- Loader ---- */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('hidden'), 250);
+    });
+
+    /* ---- Theme Toggle ---- */
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+    let dark = false;
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      html.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeIcon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+    });
+
+    /* ---- Navbar scroll (rAF throttled for 60fps smoothness) ---- */
+    const navbar = document.getElementById('navbar');
+    const scrollTopBtn = document.getElementById('scrollTop');
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 30);
+        scrollTopBtn.classList.toggle('visible', y > 400);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    /* ---- Hamburger ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', (e) => {
+      if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        closeMobile();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobile();
+      }
+    });
+
+    /* ---- Google Apps Script Web App URL (used for Appointments & Reviews) ---- */
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyibCTBJhe0GfP21DxPfgA8J-5GmU_hpqywIOghokl8PIL8bFFtA8cFr2j4an_bOBzH/exec';
+
+    /* ---- Appointment form ---- */
+    async function handleSubmit(e) {
+      e.preventDefault();
+
+      const errorBox = document.getElementById('apptErrorMsg');
+      const submitBtn = document.getElementById('apptSubmitBtn');
+      errorBox.className = 'review-feedback-msg';
+
+      const website = document.getElementById('fwebsite').value;
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      const problem = document.getElementById('fproblem').value.trim();
+      const time = document.getElementById('ftime').value;
+      const type = document.getElementById('ftype').value;
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Please enter your full name (at least 2 characters).';
+        errorBox.className = 'review-feedback-msg show error';
+        return;
+      }
+      if (!/^[+\d\s()-]{7,25}$/.test(phone)) {
+        errorBox.textContent = 'Please enter a valid phone number.';
+        errorBox.className = 'review-feedback-msg show error';
+        return;
+      }
+      if (problem.length < 5) {
+        errorBox.textContent = 'Please describe your problem (at least 5 characters).';
+        errorBox.className = 'review-feedback-msg show error';
+        return;
+      }
+      if (/<[^>]*>|javascript\s*:|on\w+\s*=/i.test(name + ' ' + phone + ' ' + problem)) {
+        errorBox.textContent = 'HTML tags or scripts are not allowed.';
+        errorBox.className = 'review-feedback-msg show error';
+        return;
+      }
+
+      let msg = `Hello Doctor, I want to book a physiotherapy consultation. Here are my details:\n\n`;
+      msg += `• *Name:* ${name}\n`;
+      msg += `• *Phone:* ${phone}\n`;
+      if (type) msg += `• *Session Type:* ${type}\n`;
+      if (time) msg += `• *Preferred Time:* ${time}\n`;
+      msg += `• *Condition/Problem:* ${problem}`;
+
+      const waUrl = `https://wa.me/918487932220?text=${encodeURIComponent(msg)}`;
+      const successWaLink = document.getElementById('successWaLink');
+      if (successWaLink) {
+        successWaLink.href = waUrl;
+      }
+
+      if (!GOOGLE_SHEET_API_URL) {
+        window.open(waUrl, '_blank');
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Request...';
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'appointment',
+            name,
+            phone,
+            problem,
+            time,
+            type,
+            website
+          })
+        });
+        const data = await res.json().catch(() => ({ ok: true }));
+        if (data && data.ok === false) {
+          errorBox.textContent = data.error || 'Could not send appointment request. Please try again.';
+          errorBox.className = 'review-feedback-msg show error';
+          return;
+        }
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+      } catch {
+        errorBox.textContent = 'Network error while sending request. Please try again or use WhatsApp.';
+        errorBox.className = 'review-feedback-msg show error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Appointment Request';
+      }
+    }
+
+    /* ---- Counter animation ---- */
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-count'));
+      const dur = 1800;
+      const step = target / (dur / 16);
+      let cur = 0;
+      const tick = () => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.floor(cur) + (target === 98 ? '%' : target >= 1000 ? '+' : '+');
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    const countersObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target);
+          countersObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => countersObserver.observe(el));
+
+    /* ---- Scroll reveal ---- */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ---- Testimonial slider & Google Sheet Reviews ---- */
+    (() => {
+      const LOCAL_FALLBACK_KEY = 'urvi_physio_local_reviews_v1';
+      const AVATAR_GRADIENTS = [
+        'linear-gradient(135deg,#1a7f8e,#2aa7bb)',
+        'linear-gradient(135deg,#c9a84c,#e0b85a)',
+        'linear-gradient(135deg,#2d5fa6,#4a85d4)',
+        'linear-gradient(135deg,#7b4fc9,#a06ee0)',
+        'linear-gradient(135deg,#e05252,#f07070)',
+        'linear-gradient(135deg,#2e8b57,#45c876)'
+      ];
+
+      const track = document.getElementById('testiTrack');
+      const sliderWrap = track.closest('.testi-slider');
+      const dotsWrap = document.getElementById('testiDots');
+      let idx = 0;
+      const getPerView = () => (window.innerWidth > 1024 ? 3 : window.innerWidth > 768 ? 2 : 1);
+      let perView = getPerView();
+      const getCards = () => track.querySelectorAll('.testi-card');
+      const maxIdx = () => Math.max(0, Math.ceil(getCards().length / perView) - 1);
+
+      function buildReviewCardElement(review, colorIndex) {
+        const card = document.createElement('div');
+        card.className = 'testi-card';
+        card.setAttribute('data-dynamic-review', '1');
+
+        const starsEl = document.createElement('div');
+        starsEl.className = 'testi-stars';
+        const rating = Math.max(1, Math.min(5, Number(review.rating) || 5));
+        starsEl.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+        const textEl = document.createElement('p');
+        textEl.className = 'testi-text';
+        textEl.textContent = `"${review.comment}"`;
+
+        const authorEl = document.createElement('div');
+        authorEl.className = 'testi-author';
+
+        const avatarEl = document.createElement('div');
+        avatarEl.className = 'testi-avatar';
+        avatarEl.style.background = AVATAR_GRADIENTS[colorIndex % AVATAR_GRADIENTS.length];
+        avatarEl.textContent = (review.name || 'P').trim().charAt(0).toUpperCase();
+
+        const infoEl = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'testi-name';
+        nameEl.textContent = review.name;
+
+        const roleEl = document.createElement('div');
+        roleEl.className = 'testi-role';
+        roleEl.textContent = review.role || 'Patient Review';
+
+        infoEl.appendChild(nameEl);
+        infoEl.appendChild(roleEl);
+        authorEl.appendChild(avatarEl);
+        authorEl.appendChild(infoEl);
+
+        card.appendChild(starsEl);
+        card.appendChild(textEl);
+        card.appendChild(authorEl);
+        return card;
+      }
+
+      // Build dots
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i <= maxIdx(); i++) {
+          const d = document.createElement('div');
+          d.className = 'testi-dot' + (i === idx ? ' active' : '');
+          d.addEventListener('click', () => goTo(i));
+          dotsWrap.appendChild(d);
+        }
+      }
+      function goTo(i) {
+        const cards = getCards();
+        if (!cards.length) return;
+        idx = Math.max(0, Math.min(i, maxIdx()));
+        const cardW = cards[0].getBoundingClientRect().width + 24;
+        track.style.transform = `translate3d(-${idx * perView * cardW}px, 0, 0)`;
+        dotsWrap.querySelectorAll('.testi-dot').forEach((d, di) => d.classList.toggle('active', di === idx));
+      }
+      document.getElementById('testiPrev').addEventListener('click', () => goTo(idx - 1));
+      document.getElementById('testiNext').addEventListener('click', () => goTo(idx + 1));
+      buildDots();
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          perView = getPerView();
+          idx = Math.min(idx, maxIdx());
+          buildDots();
+          goTo(idx);
+        }, 120);
+      });
+
+      // Touch swipe support for mobile smoothness
+      let touchStartX = 0;
+      let touchPaused = false;
+      sliderWrap.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchPaused = true;
+      }, { passive: true });
+      sliderWrap.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          goTo(dx < 0 ? idx + 1 : idx - 1);
+        }
+        setTimeout(() => { touchPaused = false; }, 3000);
+      }, { passive: true });
+
+      let hoverPaused = false;
+      sliderWrap.addEventListener('mouseenter', () => { hoverPaused = true; });
+      sliderWrap.addEventListener('mouseleave', () => { hoverPaused = false; });
+
+      // Auto-advance (pauses when interacting)
+      setInterval(() => {
+        if (!hoverPaused && !touchPaused) {
+          goTo(idx >= maxIdx() ? 0 : idx + 1);
+        }
+      }, 5000);
+
+      function prependApprovedReviews(reviewsList) {
+        track.querySelectorAll('[data-dynamic-review="1"]').forEach((el) => el.remove());
+        for (let i = reviewsList.length - 1; i >= 0; i--) {
+          track.prepend(buildReviewCardElement(reviewsList[i], i));
+        }
+        idx = 0;
+        buildDots();
+        goTo(0);
+      }
+
+      async function loadSheetReviews() {
+        if (!GOOGLE_SHEET_API_URL) {
+          // Local preview fallback before Google Sheet Web App URL is configured
+          try {
+            const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
+            const list = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(list) && list.length) {
+              prependApprovedReviews(list);
+            }
+          } catch { }
+          return;
+        }
+        try {
+          const res = await fetch(GOOGLE_SHEET_API_URL, { method: 'GET' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.reviews) && data.reviews.length) {
+            prependApprovedReviews(data.reviews);
+          }
+        } catch {
+          // Keep default cards visible if offline
+        }
+      }
+
+      loadSheetReviews();
+
+      // Write a Review submission
+      const reviewForm = document.getElementById('writeReviewForm');
+      const reviewMsg = document.getElementById('reviewMsg');
+      const submitBtn = document.getElementById('revSubmitBtn');
+      if (reviewForm) {
+        reviewForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          reviewMsg.className = 'review-feedback-msg';
+
+          const website = document.getElementById('revHpWebsite').value;
+          const name = document.getElementById('revAuthorName').value.trim();
+          const role = document.getElementById('revAuthorRole').value.trim();
+          const comment = document.getElementById('revBody').value.trim();
+          const ratingInput = reviewForm.querySelector('input[name="revRating"]:checked');
+          const rating = ratingInput ? Number(ratingInput.value) : 5;
+
+          if (name.length < 2) {
+            reviewMsg.textContent = 'Please enter your name (at least 2 characters).';
+            reviewMsg.className = 'review-feedback-msg show error';
+            return;
+          }
+          if (comment.length < 10) {
+            reviewMsg.textContent = 'Please write at least 10 characters for your review.';
+            reviewMsg.className = 'review-feedback-msg show error';
+            return;
+          }
+          if (/<[^>]*>|javascript\s*:|on\w+\s*=/i.test(name + ' ' + role + ' ' + comment)) {
+            reviewMsg.textContent = 'HTML tags or scripts are not allowed.';
+            reviewMsg.className = 'review-feedback-msg show error';
+            return;
+          }
+
+          if (!GOOGLE_SHEET_API_URL) {
+            const localReview = { name, role: role || 'Patient Review', rating, comment };
+            try {
+              const prev = JSON.parse(localStorage.getItem(LOCAL_FALLBACK_KEY) || '[]');
+              const next = Array.isArray(prev) ? [localReview, ...prev] : [localReview];
+              localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify(next));
+              prependApprovedReviews(next);
+            } catch { }
+            reviewForm.reset();
+            document.getElementById('rate5').checked = true;
+            reviewMsg.textContent = 'Saved in local preview! Connect your Google Sheet URL (GOOGLE_SHEET_API_URL) so all visitors can submit & see approved reviews.';
+            reviewMsg.className = 'review-feedback-msg show success';
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+
+          try {
+            // Send text/plain JSON to avoid CORS preflight with Google Apps Script
+            const res = await fetch(GOOGLE_SHEET_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ name, role, rating, comment, website })
+            });
+            const data = await res.json().catch(() => ({ ok: true }));
+            if (data && data.ok === false) {
+              reviewMsg.textContent = data.error || 'Could not submit review. Please try again.';
+              reviewMsg.className = 'review-feedback-msg show error';
+              return;
+            }
+            reviewForm.reset();
+            document.getElementById('rate5').checked = true;
+            reviewMsg.textContent =
+              (data && data.message) ||
+              'Thank you! Your review has been submitted and will appear once approved.';
+            reviewMsg.className = 'review-feedback-msg show success';
+          } catch {
+            reviewMsg.textContent = 'Network error while submitting review. Please try again.';
+            reviewMsg.className = 'review-feedback-msg show error';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Review';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
