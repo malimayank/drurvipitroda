@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Sitemap | Dr. Urvi Pitroda Physiotherapy</title>
+  <meta name="description"
+    content="Browse the complete HTML Sitemap for Dr. Urvi Pitroda Physiotherapy — quick access to physiotherapy services, pricing, appointment booking, patient reviews, and Gandhinagar clinic contact details." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface2: #eef4fb;
+      --primary: #1a7f8e;
+      --primary-light: #2aa7bb;
+      --primary-dark: #135f6b;
+      --accent: #e8f5f7;
+      --teal-glow: rgba(26, 127, 142, 0.12);
+      --text: #1a2332;
+      --text-muted: #5a6a7e;
+      --text-light: #8a9ab0;
+      --border: rgba(26, 127, 142, 0.15);
+      --shadow: 0 8px 32px rgba(26, 127, 142, 0.10);
+      --shadow-lg: 0 20px 60px rgba(26, 127, 142, 0.15);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --nav-h: 72px;
+      --gold: #c9a84c;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1520;
+      --surface: #131e2d;
+      --surface2: #1a2a3d;
+      --primary: #2ec4d8;
+      --primary-light: #4dd8e8;
+      --primary-dark: #1a7f8e;
+      --accent: #1a2a3d;
+      --teal-glow: rgba(46, 196, 216, 0.12);
+      --text: #e8f0f8;
+      --text-muted: #8aa0bc;
+      --text-light: #5a7090;
+      --border: rgba(46, 196, 216, 0.18);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+      --glass: rgba(13, 21, 32, 0.72);
+      --glass-border: rgba(46, 196, 216, 0.2);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-h);
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 2px 20px rgba(26, 127, 142, 0.08);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-theme {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface2);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-theme:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 26px;
+      background: none;
+      padding: 2px;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #mobileMenu {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 790;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 20px 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+    }
+
+    #mobileMenu.open {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #mobileMenu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ===================== MAIN SITEMAP CONTENT ===================== */
+    main {
+      flex: 1;
+      padding-top: calc(var(--nav-h) + 48px);
+      padding-bottom: 84px;
+      padding-left: 5%;
+      padding-right: 5%;
+      position: relative;
+    }
+
+    .sitemap-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .sitemap-hero {
+      margin-bottom: 44px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      margin: 16px 0;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      max-width: 640px;
+    }
+
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .sitemap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .sitemap-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sitemap-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sitemap-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .sitemap-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sitemap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sitemap-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sitemap-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+      transition: color 0.2s, transform 0.2s;
+      width: fit-content;
+    }
+
+    .sitemap-link i {
+      font-size: 0.72rem;
+      transition: transform 0.2s;
+    }
+
+    .sitemap-link:hover {
+      color: var(--primary-dark);
+    }
+
+    [data-theme="dark"] .sitemap-link:hover {
+      color: var(--primary-light);
+    }
+
+    .sitemap-link:hover i {
+      transform: translateX(3px);
+    }
+
+    .sitemap-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding-left: 20px;
+    }
+
+    .sitemap-back-row {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 28px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(26, 127, 142, 0.3);
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 127, 142, 0.4);
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 5% 30px;
+    }
+
+    [data-theme="dark"] footer {
+      background: #070d16;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+
+    .footer-social-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom a {
+      color: var(--primary-light);
+    }
+
+    /* ===================== FLOATING BUTTONS ===================== */
+    #scrollTop {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+
+    #scrollTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #waFloat {
+      position: fixed;
+      bottom: 32px;
+      right: 24px;
+      z-index: 900;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s;
+    }
+
+    #waFloat:hover {
+      transform: scale(1.08);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .sitemap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sitemap-card {
+        padding: 24px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #scrollTop {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+      }
+
+      #waFloat {
+        bottom: 20px;
+        left: 20px;
+        right: auto;
+        width: 46px;
+        height: 46px;
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Scroll to top -->
+  <button id="scrollTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- WhatsApp Float -->
+  <a id="waFloat" href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Navbar -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Dr. Urvi Pitroda Home">
+        <div class="nav-logo-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div>
+          <div class="nav-logo-text">Dr. Urvi Pitroda</div>
+          <div class="nav-logo-sub">Physiotherapist</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#appointment">Appointment</a></li>
+        <li><a href="index.html#testimonials">Reviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-theme" id="themeBtn" aria-label="Toggle dark mode"><i class="fas fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" role="menu">
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="index.html#about" onclick="closeMobile()">About</a>
+    <a href="index.html#services" onclick="closeMobile()">Services</a>
+    <a href="index.html#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="index.html#appointment" onclick="closeMobile()">Appointment</a>
+    <a href="index.html#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="index.html#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- Main HTML Sitemap -->
+  <main>
+    <div class="sitemap-inner">
+      <div class="sitemap-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Dr. Urvi Pitroda Home</a>
+          <span aria-hidden="true">/</span>
+          <span>HTML Sitemap</span>
+        </nav>
+        <div class="section-label"><i class="fas fa-sitemap"></i> Website Directory</div>
+        <h1 class="section-title">Website <em>HTML Sitemap</em></h1>
+        <div class="divider"></div>
+        <p class="section-sub">
+          Explore every page and section of Dr. Urvi Pitroda's Physiotherapy website in one organized directory — including services, pricing, appointment booking, patient reviews, and Gandhinagar clinic details.
+        </p>
+      </div>
+
+      <div class="sitemap-grid" id="sitemapGrid">
+        <!-- Category 1: Main Pages -->
+        <section class="sitemap-card" aria-labelledby="cat-pages">
+          <div class="sitemap-card-head">
+            <div class="sitemap-card-icon"><i class="fas fa-house-medical"></i></div>
+            <h2 class="sitemap-card-title" id="cat-pages">Main Website Pages</h2>
+          </div>
+          <ul class="sitemap-list" data-sitemap-group="pages">
+            <li class="sitemap-item">
+              <a href="index.html" class="sitemap-link"><i class="fas fa-chevron-right"></i> Dr. Urvi Pitroda Physiotherapy — Home Page</a>
+              <p class="sitemap-desc">Main clinic landing page with overview, physiotherapy services, consultation fees, and appointment booking.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="sitemap.html" class="sitemap-link"><i class="fas fa-chevron-right"></i> HTML Sitemap — Complete Website Directory</a>
+              <p class="sitemap-desc">Visitor-friendly index of all existing website pages and clinic sections.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Category 2: Doctor & Clinic Information -->
+        <section class="sitemap-card" aria-labelledby="cat-about">
+          <div class="sitemap-card-head">
+            <div class="sitemap-card-icon"><i class="fas fa-user-doctor"></i></div>
+            <h2 class="sitemap-card-title" id="cat-about">Doctor Profile &amp; Clinic Highlights</h2>
+          </div>
+          <ul class="sitemap-list" data-sitemap-group="sections">
+            <li class="sitemap-item">
+              <a href="index.html#about" class="sitemap-link"><i class="fas fa-chevron-right"></i> About Dr. Urvi Pitroda — Qualifications &amp; Experience</a>
+              <p class="sitemap-desc">Learn about Dr. Urvi Pitroda's BPT, MPT Orthopedics credentials, certifications, and 3+ years of clinical care.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#why" class="sitemap-link"><i class="fas fa-chevron-right"></i> Why Choose Dr. Urvi Pitroda Physiotherapy</a>
+              <p class="sitemap-desc">Personalized treatment plans, doorstep home visit equipment, certified expertise, and recovery outcomes.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#gallery" class="sitemap-link"><i class="fas fa-chevron-right"></i> Patient Progress &amp; Recovery Gallery</a>
+              <p class="sitemap-desc">Visual highlights covering athletic recovery, manual therapy, senior mobility, and virtual physiotherapy guidance.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Category 3: Physiotherapy Services & Booking -->
+        <section class="sitemap-card" aria-labelledby="cat-services">
+          <div class="sitemap-card-head">
+            <div class="sitemap-card-icon"><i class="fas fa-stethoscope"></i></div>
+            <h2 class="sitemap-card-title" id="cat-services">Treatments, Pricing &amp; Appointments</h2>
+          </div>
+          <ul class="sitemap-list" data-sitemap-group="sections">
+            <li class="sitemap-item">
+              <a href="index.html#services" class="sitemap-link"><i class="fas fa-chevron-right"></i> Specialized Physiotherapy Services</a>
+              <p class="sitemap-desc">Sports injury treatment, pain management, post-surgery strength &amp; rehab, senior care, video consultations, home visits, and cardiac wellness.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#pricing" class="sitemap-link"><i class="fas fa-chevron-right"></i> Physiotherapy Session &amp; Package Pricing</a>
+              <p class="sitemap-desc">Transparent fees for Online Sessions (₹499), Home Visits (₹799), and Monthly Care Packages (₹3,999).</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#appointment" class="sitemap-link"><i class="fas fa-chevron-right"></i> Book a Physiotherapy Appointment</a>
+              <p class="sitemap-desc">Request a home visit or online physiotherapy consultation with preferred time slot and condition details.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Category 4: Patient Reviews & Contact -->
+        <section class="sitemap-card" aria-labelledby="cat-connect">
+          <div class="sitemap-card-head">
+            <div class="sitemap-card-icon"><i class="fas fa-location-dot"></i></div>
+            <h2 class="sitemap-card-title" id="cat-connect">Patient Reviews &amp; Clinic Contact</h2>
+          </div>
+          <ul class="sitemap-list" data-sitemap-group="sections">
+            <li class="sitemap-item">
+              <a href="index.html#testimonials" class="sitemap-link"><i class="fas fa-chevron-right"></i> Patient Reviews &amp; Recovery Testimonials</a>
+              <p class="sitemap-desc">Read verified patient feedback across post-surgery rehab, frozen shoulder, sports injury, and home care.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#writeReview" class="sitemap-link"><i class="fas fa-chevron-right"></i> Write a Physiotherapy Patient Review</a>
+              <p class="sitemap-desc">Submit your star rating and treatment feedback for Dr. Urvi Pitroda.</p>
+            </li>
+            <li class="sitemap-item">
+              <a href="index.html#contact" class="sitemap-link"><i class="fas fa-chevron-right"></i> Gandhinagar Clinic Address, Map &amp; Working Hours</a>
+              <p class="sitemap-desc">Gandhinagar Orthopaedic and Plastic Surgery Hospital, Radhe Infinity E-1, 302 &amp; 303, Randesan, Gandhinagar — Mon–Sat, 9 AM – 7 PM.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Auto-detected Additional Sections (populated dynamically only if new sections are added to index.html) -->
+        <section class="sitemap-card" id="autoDiscoveredCard" style="display:none;grid-column:1 / -1;" aria-labelledby="cat-auto">
+          <div class="sitemap-card-head">
+            <div class="sitemap-card-icon"><i class="fas fa-compass"></i></div>
+            <h2 class="sitemap-card-title" id="cat-auto">Additional Website Sections</h2>
+          </div>
+          <ul class="sitemap-list" id="autoDiscoveredList"></ul>
+        </section>
+      </div>
+
+      <div class="sitemap-back-row">
+        <div>
+          <strong style="display:block;font-size:1rem;margin-bottom:3px;">Ready to start your recovery?</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Return to the main page or book your home visit / online session right away.</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="index.html#appointment" class="btn-primary"><i class="fas fa-calendar-plus"></i> Book Physiotherapy Appointment</a>
+          <a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20physiotherapy%20session."
+            target="_blank" rel="noopener noreferrer" class="btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">Dr. Urvi Pitroda</div>
+          <p class="footer-brand-desc">Certified physiotherapist dedicated to restoring movement, relieving pain, and
+            improving quality of life through expert, personalized care.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/dr_urvi_pitroda?evlk=MTRhenl6Z3p6YTV2bg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://share.google/zQav15QpRotmfL7fN" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Google Profile" title="Google Business Profile"><i class="fab fa-google"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#about">About Doctor</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#testimonials">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="sitemap.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Home%20Physiotherapy%20consultation." target="_blank" rel="noopener noreferrer">Home Physiotherapy</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Video%20Consultation%20session." target="_blank" rel="noopener noreferrer">Video Consultation</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20help%20with%20Pain%20Management%20treatment." target="_blank" rel="noopener noreferrer">Pain Management</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Post-Surgery%20Rehabilitation%20session." target="_blank" rel="noopener noreferrer">Post-Surgery Rehab</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20need%20consultation%20for%20a%20Sports%20Injury." target="_blank" rel="noopener noreferrer">Sports Injury</a></li>
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%20want%20to%20book%20a%20Neuro%20Physiotherapy%20consultation." target="_blank" rel="noopener noreferrer">Neuro Rehab</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/918487932220?text=Hello%20Doctor%2C%20I%27d%20like%20to%20get%20in%20touch." target="_blank" rel="noopener noreferrer">+91 84879 32220</a></li>
+            <li><a href="mailto:drurvipitroda@gmail.com">drurvipitroda@gmail.com</a></li>
+            <li><span>Gandhinagar Orthopaedic and Plastic Surgery Hospital, Radhe Infinity E-1, 302 &amp; 303, near Raksha Shakti Circle, Randesan, Gandhinagar, Gujarat 382426</span></li>
+            <li><span>Mon – Sat: 9 AM – 7 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Dr. Urvi Pitroda. All rights reserved.</span>
+        <span><a href="sitemap.html">HTML Sitemap</a> · Designed with <i class="fas fa-heart" style="color:#e05252"></i> for better health.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- Theme Toggle ---- */
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+    let dark = false;
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      html.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeIcon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+    });
+
+    /* ---- Scroll Top Button ---- */
+    const scrollTopBtn = document.getElementById('scrollTop');
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 250);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    /* ---- Hamburger Menu ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', (e) => {
+      if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        closeMobile();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobile();
+      }
+    });
+
+    /* ---- Auto-discover any new sections added to index.html (and new pages in sitemap.xml) ---- */
+    (async () => {
+      const knownHrefs = new Set(
+        Array.from(document.querySelectorAll('#sitemapGrid a.sitemap-link')).map((a) =>
+          a.getAttribute('href')
+        )
+      );
+      const discovered = [];
+
+      try {
+        const res = await fetch('index.html', { cache: 'no-cache' });
+        if (res.ok) {
+          const text = await res.text();
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          doc.querySelectorAll('section[id]').forEach((sec) => {
+            const id = sec.getAttribute('id');
+            if (!id || id === 'hero') return;
+            const href = `index.html#${id}`;
+            if (knownHrefs.has(href)) return;
+            const heading = sec.querySelector('h1, h2, h3');
+            const label = heading ? heading.textContent.trim() : id;
+            knownHrefs.add(href);
+            discovered.push({ href, label });
+          });
+        }
+      } catch {
+        // Ignore when opened via file:// without HTTP
+      }
+
+      if (discovered.length > 0) {
+        const card = document.getElementById('autoDiscoveredCard');
+        const list = document.getElementById('autoDiscoveredList');
+        discovered.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'sitemap-item';
+          const a = document.createElement('a');
+          a.className = 'sitemap-link';
+          a.href = item.href;
+          const icon = document.createElement('i');
+          icon.className = 'fas fa-chevron-right';
+          a.appendChild(icon);
+          a.appendChild(document.createTextNode(' ' + item.label));
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        card.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+
+</html>
